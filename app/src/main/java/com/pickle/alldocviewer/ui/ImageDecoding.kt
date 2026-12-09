@@ -10,7 +10,7 @@ import kotlin.math.max
 /** Decodes large images with downsampling and honours EXIF rotation. */
 object ImageDecoding {
 
-    fun decode(bytes: ByteArray, maxDimension: Int = 3200): Bitmap? {
+    fun decode(bytes: ByteArray, maxDimension: Int = 2400): Bitmap? {
         if (bytes.isEmpty()) return null
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)

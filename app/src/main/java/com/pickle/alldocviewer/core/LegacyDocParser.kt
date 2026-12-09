@@ -124,15 +124,10 @@ object LegacyDocParser {
                 '\u000B', '\u000C' -> sb.append('\n')
                 '\u0007' -> sb.append(" | ")
                 '\u001E' -> sb.append('-')
-                '\u0013' -> { // field begin: skip instruction text up to separator
-                    var depth = 1
+                '\u0013' -> { // field begin: drop the instruction, keep the displayed result
                     i++
-                    while (i < raw.length && depth > 0) {
-                        if (raw[i] == '\u0013') depth++
-                        if (raw[i] == '\u0014') depth--
-                        if (raw[i] == '\u0015') depth--
-                        i++
-                    }
+                    while (i < raw.length && raw[i] != '\u0014' && raw[i] != '\u0015') i++
+                    if (i < raw.length) i++ // consume the separator/end marker
                     continue
                 }
                 '\u0014', '\u0015', '\u0001', '\u0008', '\u0000', '\u001F' -> Unit

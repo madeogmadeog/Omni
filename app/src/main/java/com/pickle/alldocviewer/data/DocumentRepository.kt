@@ -61,7 +61,7 @@ class DocumentRepository(private val context: Context) {
         if (uri.scheme != ContentResolver.SCHEME_CONTENT) return
         try {
             resolver.takePersistableUriPermission(uri, flags and Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        } catch (e: SecurityException) {
+        } catch (e: Exception) {
             // The provider did not offer a persistable grant; the transient one is still usable.
         }
     }

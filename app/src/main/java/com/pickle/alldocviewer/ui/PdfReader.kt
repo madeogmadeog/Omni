@@ -114,7 +114,7 @@ fun PdfReader(
             .background(if (nightMode) Color(0xFF0B0C0F.toInt()) else Color(0xFFF2F2F5.toInt()))
             .clipToBounds()
     ) {
-        val widthPx = with(LocalDensity.current) { maxWidth.toPx() * 2f }
+        val widthPx = with(LocalDensity.current) { maxWidth.toPx() * 1.6f }
         LaunchedEffect(renderer, page, widthPx) {
             if (renderer == null) return@LaunchedEffect
             bitmap = null
