@@ -81,3 +81,11 @@ app/src/main/java/com/pickle/alldocviewer/
 ```
 
 `core/`는 Android API를 쓰지 않으므로 JVM에서 바로 단위 테스트할 수 있습니다.
+
+## CI 워크플로우 설치 (최초 1회)
+
+GitHub App 토큰에는 `workflows` 권한이 없어 `.github/workflows/`에 파일을 직접 푸시할 수 없습니다.
+저장소의 **`ci/build-apk.yml`** 내용을 GitHub 웹에서
+`.github/workflows/build-apk.yml` 로 한 번만 만들어 주세요.
+(저장소 → Add file → Create new file → 파일 이름에 `.github/workflows/build-apk.yml` 입력 → `ci/build-apk.yml` 내용 붙여넣기 → Commit)
+커밋되는 순간 워크플로우가 실행되어 APK 아티팩트와 GitHub Release가 만들어집니다.
