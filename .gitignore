@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+build/
+*/build/
+**/build/
+local.properties
+gradle-local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Signing material (never commit)
+*.jks
+*.keystore
+keystore.properties
+release.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Toolchains / SDKs / archives (never part of this project)
+.toolchain/
+jdk*/
+sdk/
+*.tar.gz
+*.zip
+!gradle/wrapper/gradle-wrapper.jar
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
+.kotlin/
