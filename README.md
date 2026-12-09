@@ -89,3 +89,7 @@ GitHub App 토큰에는 `workflows` 권한이 없어 `.github/workflows/`에 파
 `.github/workflows/build-apk.yml` 로 한 번만 만들어 주세요.
 (저장소 → Add file → Create new file → 파일 이름에 `.github/workflows/build-apk.yml` 입력 → `ci/build-apk.yml` 내용 붙여넣기 → Commit)
 커밋되는 순간 워크플로우가 실행되어 APK 아티팩트와 GitHub Release가 만들어집니다.
+
+> 참고: CI가 매번 임시 키로 서명하므로, 새 빌드를 기존 앱 위에 설치할 때 서명이 다르면
+> “앱이 설치되지 않음”이 나올 수 있습니다. 이때는 기존 앱을 삭제한 뒤 설치하세요.
+> 검증 기록은 [`docs/verification.md`](docs/verification.md)에 있습니다.
